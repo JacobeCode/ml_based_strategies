@@ -8,5 +8,4 @@ def test_import():
 
 def test_main_greets(capsys):
     main()
-    assert ml_based_strategies in capsys.readouterr().out
-    
+    assert "ml_based_strategies" in capsys.readouterr().out

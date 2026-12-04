@@ -18,6 +18,17 @@ CODEGRAPH_VERSION="1.6.2"
 HEADROOM_VERSION="0.41.0"
 CONTINUE_CLI_VERSION="1.5.47"
 
+# ---------- SSH AGENT FALLBACK ----------
+
+log "Setting up ssh-agent fallback for devcontainer - direct forwarding."
+
+SSH_SNIPPET="$(dirname "${BASH_SOURCE[0]}")/ssh-agent-fallback.sh"
+SSH_MARKER=$(head -n 1 "$SSH_SNIPPET")
+for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
+  grep -qF "$SSH_MARKER" "$rc" 2>/dev/null && continue
+  { echo; cat "$SSH_SNIPPET"; } >> "$rc"
+done
+
 # ---------- UV ----------
 
 log "Installing uv and syncing project dependencies..."
@@ -35,6 +46,14 @@ log "uv sync complete"
 if ! command -v jq >/dev/null; then
   log "Installing jq"
   (sudo apt-get update -qq && sudo apt-get install -y -qq jq) || warn "jq install failed — ask.sh will not work"
+fi
+
+# ---------- SHELLCHECK ----------
+
+# lints the shell scripts in .devcontainer/ and scripts/ (pre-commit hook)
+if ! command -v shellcheck >/dev/null; then
+  log "Installing shellcheck"
+  (sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck) || warn "shellcheck install failed — shell scripts won't be linted"
 fi
 
 
