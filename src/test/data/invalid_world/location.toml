@@ -1,0 +1,7 @@
+# Location "z" with no path to it: appended as-is it makes the world disconnected; tests tweak it for other errors.
+[[locations]]
+id = "z"
+name = "Z"
+kind = "field"
+x = 0
+y = 0

@@ -1,0 +1,18 @@
+[[factions]]
+id = "a"
+name = "A"
+color = "#000"
+allowed_kinds = ["field"]
+
+[[factions]]
+id = "b"
+name = "B"
+color = "#fff"
+allowed_kinds = ["field"]
+allowed_ids = ["x"]
+
+[[factions]]
+id = "c"
+name = "C"
+color = "#888"
+allowed_ids = ["y"]
