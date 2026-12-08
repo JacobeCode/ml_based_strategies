@@ -40,11 +40,13 @@ Guidance for coding agents (Claude Code, Continue, Codex, …) working in this r
 - Coverage — two separate gates:
   - Total: `[tool.coverage.report] fail_under` — enforced automatically via `pytest`'s `--cov`.
   - Per-file: `coverage-threshold` (separate tool; top-level `[coverage-threshold]` table) — reads `coverage.json`, so it's `coverage json -q && coverage-threshold`, not standalone.
+- Pytest fixtures: own fixtures end in `_fxt` (e.g. `tmp_sockets_fxt`) to tell them apart from helpers and params; shared ones go in `src/test/conftest.py`. Built-ins (`tmp_path`, `capsys`) keep their names.
 
 ## Security
 
 - Third-party skills in `./skills/` are gated by SkillSpector. Contract: exit `0` = SAFE/CAUTION, exit `1` = DO_NOT_INSTALL, exit `2` = scan error. Don't bypass a failing scan.
 - Don't run with `--dangerously-skip-permissions`.
+- Before any sensitive action (deleting files, editing files outside the repo such as `~/.bashrc`, sudo, anything touching SSH keys/agents or credentials), first say what you want to do and why, and wait for the user's go-ahead.
 - Agent tooling: CodeGraph (query the graph before reading files to understand structure — this is where its value is realized), Ponytail (write-less-code discipline), Headroom (token compression). Third-party; pinned versions in `post-create.sh`.
 
 ## Style
