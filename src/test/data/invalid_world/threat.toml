@@ -1,0 +1,6 @@
+# Template, not valid TOML until formatted: tests fill {loc}, {kind}, {level} via str.format.
+[[threats]]
+id = "t"
+location = "{loc}"
+kind = "{kind}"
+level = {level}

@@ -1,0 +1,15 @@
+[[locations]]
+id = "x"
+name = "X"
+kind = "base"
+x = 0
+y = 0
+owner = "a"
+protected = true
+
+[[locations]]
+id = "y"
+name = "Y"
+kind = "field"
+x = 1
+y = 1
