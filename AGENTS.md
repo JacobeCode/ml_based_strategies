@@ -33,9 +33,10 @@ Guidance for coding agents (Claude Code, Continue, Codex, …) working in this r
 
   - Applies to variables, parameters, constants (`DEFAULTS_DICT`) and runtime attributes (`World.locations_dict`).
   - Not applied to:
-    - scalars, model instances, `Path`s, figures, or single-item loop variables (`loc`, `p`)
+    - scalars, model instances, `Path`s, figures, or single-item loop variables (`loc`, `edge`)
     - pydantic schema fields that mirror data-file keys (`WorldSpec.factions`, `Faction.allowed_kinds`): the TOML is the contract
   - When renaming, don't touch method calls (`.items()`) or prose in strings and comments.
+- No cryptic one-letter names (`f`, `p`, `t`, `n`, `w`): spell it out (`faction`, `edge`, `threat`, `neighbor_id`, `world`). Same exception as above for schema fields mirroring data-file keys (`Edge.a`/`Edge.b`).
 - Coverage — two separate gates:
   - Total: `[tool.coverage.report] fail_under` — enforced automatically via `pytest`'s `--cov`.
   - Per-file: `coverage-threshold` (separate tool; top-level `[coverage-threshold]` table) — reads `coverage.json`, so it's `coverage json -q && coverage-threshold`, not standalone.
