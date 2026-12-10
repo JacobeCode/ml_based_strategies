@@ -52,6 +52,7 @@ Guidance for coding agents (Claude Code, Continue, Codex, …) working in this r
 ## Style
 
 - Prefer the standard library and native features over new dependencies.
+- Don't touch `uv.lock` (no `uv lock`, `uv lock --upgrade-package`, or hand edits): change `pyproject.toml` and tell the user to run `uv lock` themselves.
 - Smallest change that works; don't add speculative abstraction.
 - Never sacrifice input validation, error handling, security, or accessibility.
 
